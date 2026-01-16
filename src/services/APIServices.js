@@ -18,7 +18,7 @@ export const createAgenda = async () => {
     }
 }
 
-export const addContact = async (dispatch, contact) => {
+export const addContact = async (dispatch, contact, navigate) => {
     const response = await fetch("https://playground.4geeks.com/contact/agendas/jcasib/contacts", {
         method: 'POST',
         body: JSON.stringify(contact),
@@ -30,6 +30,30 @@ export const addContact = async (dispatch, contact) => {
         console.log("Error al crear el contacto");
         return
     }
-    const data= await response.json();
+    const data = await response.json();
     dispatch({type: "add_contact", payload: data})
+    await getContacts(dispatch)
+    navigate("/")
+
+}
+
+export const editContact = async (dispatch, contact, navigate) => {
+    const response = await fetch(`https://playground.4geeks.com/contact/agendas/jcasib/contacts/${contact.id}`,{
+        method: 'PUT',
+        body: JSON.stringify(contact),
+        headers: {
+            "Content-Type": "application/json"
+        }
+    })
+    const data = await response.json()
+    await getContacts(dispatch)
+    navigate("/")
+
+}
+
+export const deleteContact = async (dispatch, contact) => {
+    const response = await fetch(`https://playground.4geeks.com/contact/agendas/jcasib/contacts/${contact.id}`,{
+        method: 'DELETE'
+    })
+    await getContacts(dispatch)
 }

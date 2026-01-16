@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
-import { addContact } from "../services/APIServices.js";
-import { useParams } from "react-router-dom";
+import { addContact, editContact } from "../services/APIServices.js";
+import { useNavigate, useParams } from "react-router-dom";
 
 export const Form = () => {
 
     const { id } = useParams()
+
+    const navigate = useNavigate()
 
     const [contact, setContact] = useState({
         name: "",
@@ -38,7 +40,11 @@ export const Form = () => {
             setTimeout(() => setShowAlert(fase), 2000);
             return;
         }
-        addContact()
+        if (isEditing) {
+            editContact(dispatch, contact, navigate)
+        } else {
+            addContact(dispatch, contact, navigate)
+        }
 
     }
 
@@ -94,8 +100,8 @@ export const Form = () => {
                 <input
                     type="text"
                     className="form-control mb-2"
-                    placeholder="Adress"
-                    name="adress"
+                    placeholder="Address"
+                    name="address"
                     value={contact.address}
                     onChange={handleImputsChange}
                 />

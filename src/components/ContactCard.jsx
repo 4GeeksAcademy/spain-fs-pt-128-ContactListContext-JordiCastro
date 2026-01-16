@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import useGlobalReducer from "../hooks/useGlobalReducer"
+import { deleteContact } from "../services/APIServices"
 
 export const ContactCard = ({ contact }) => {
     const { store, dispatch } = useGlobalReducer()
@@ -34,7 +35,7 @@ export const ContactCard = ({ contact }) => {
                         </div>
                         <div className="modal-footer">
                             <button type="button" className="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                            <button type="button" className="btn btn-danger" data-bs-dismiss="modal" >Delete</button>
+                            <button type="button" className="btn btn-danger" data-bs-dismiss="modal" onClick={() => deleteContact(dispatch, contact)}>Delete</button>
                         </div>
                     </div>
                 </div>
